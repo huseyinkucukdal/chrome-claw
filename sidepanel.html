@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ChromeClaw</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>ChromeClaw</h1>
+    </header>
+
+    <section>
+      <label for="apiKey">OpenAI API Key</label>
+      <div class="row">
+        <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off">
+        <button id="saveKey">Save</button>
+      </div>
+    </section>
+
+    <section>
+      <label for="model">Model</label>
+      <select id="model">
+        <option value="gpt-4o">gpt-4o</option>
+        <option value="gpt-4o-mini">gpt-4o-mini</option>
+        <option value="gpt-4.1">gpt-4.1</option>
+        <option value="gpt-5">gpt-5</option>
+        <option value="gpt-5.4">gpt-5.4</option>
+      </select>
+    </section>
+
+    <section>
+      <label for="prompt">Prompt</label>
+      <textarea id="prompt" rows="4" placeholder="e.g. make the background blue"></textarea>
+      <label class="toggle">
+        <input type="checkbox" id="pageAware">
+        <span>&#128196; Read page (send content to GPT)</span>
+      </label>
+      <button id="runOnce" class="primary">Run once &nbsp;(Cmd/Ctrl + Enter)</button>
+      <div class="row">
+        <button id="saveSiteRun" class="secondary">&#128205; Save for this site</button>
+        <button id="saveGlobalRun" class="secondary">&#127760; Save globally</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="row between">
+        <label>Generated Code</label>
+        <div class="row">
+          <button id="rerun" class="ghost small">Re-run</button>
+          <button id="copy" class="ghost small">Copy</button>
+        </div>
+      </div>
+      <pre id="codeOut"></pre>
+    </section>
+
+    <section>
+      <div class="row between">
+        <label>Saved Commands</label>
+        <button id="deleteAll" class="danger small">Delete All</button>
+      </div>
+      <div class="filter-row">
+        <button class="filter-chip active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="global">&#127760; Global</button>
+        <button class="filter-chip" data-filter="site">&#128205; This site</button>
+      </div>
+      <div id="commandList" class="cmd-list"></div>
+    </section>
+
+    <div class="footer">
+      <button id="clearHist" class="ghost small" title="Resets the LLM conversation history (saved commands are not affected)">Reset conversation</button>
+    </div>
+
+    <div id="status" class="status"></div>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
